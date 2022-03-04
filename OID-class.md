@@ -1,4 +1,4 @@
-## Attributes
+## Members
 - **namespace**: Devuelve el nombre del espacio de nombres (la clase) a la que pertence el objeto.
     - *Returns the name space (the class name) this object pertains to.*
 - **num**: Devuelve el número de índice del objeto. Los números de índice son asignados de manera consecutiva, a partir del 0, de forma que el objeto con índice 0 será el primero que habrá sido guardado.
