@@ -5,6 +5,6 @@
     - *Returns the index number for this object. Indexes are assigned consecutively, so the object with index 0 will be the first that have been stored.*
 
 - **`__str__`**: Devuelve la descripción textual del **oid**, en el formato `<namespace>@<num>`. Esta descripción puede obtenerse con `str(oid)`.
-    - *Returns the textual description of the **oid**, in the format `<namespace>@<num>`. This description can be obtained `str(oid)`.
+    - *Returns the textual description of the **oid**, in the format `<namespace>@<num>`. This description can be obtained `str(oid)`.*
 - **`__eq__`**: Permite comparar dos **OID**'s mediante el operador `==`.
-    - *Allows to compare two **OID**'s by means of the `==` operator.
+    - *Allows to compare two **OID**'s by means of the `==` operator.*
