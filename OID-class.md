@@ -6,5 +6,9 @@
 
 - **`__str__`**: Devuelve la descripción textual del **oid**, en el formato `<namespace>@<num>`. Esta descripción puede obtenerse con `str(oid)`.
     - *Returns the textual description of the **oid**, in the format `<namespace>@<num>`. This description can be obtained `str(oid)`.*
+
 - **`__eq__`**: Permite comparar dos **OID**'s mediante el operador `==`.
     - *Allows to compare two **OID**'s by means of the `==` operator.*
+
+- **`from_pair(p)`**: Permite construir un **OID** con un par formado por un espacio de nombres y un número (por ejemplo, `OID.from_pair("ns", 1)`).
+    - *Allows to build an **OID**'s by means of a pair (for instance, `OID.from_pair("ns", 1)`).*
