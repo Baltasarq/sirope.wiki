@@ -6,9 +6,9 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - *In order to create a **Sirope** object, you can do it without parameters (so all default parameters are taken), or passing a **Redis** object.*
 
 ## Members
-- **`save(obj)`**: Guarda un objeto en la base de datos de Redis, de manera que queda almacenado con un nuevo **[[OID|OID class]]**.
+- **`save(obj) -> OID`**: Guarda un objeto en la base de datos de Redis, de manera que queda almacenado con un nuevo **[[OID|OID class]]**. Este OID es retornado por la función.
     - `Sirope().save(Person("Baltasar"))` 
-    - *Stores a new object in the Redis database, so a new **[[OID|OID class]]** is assigned.*
+    - *Stores a new object in the Redis database, so a new **[[OID|OID class]]** is assigned. This OID is returned by the function.*
 
 - **`load(oid: OID)`**: Devuelve el objeto al que le corresponde el [[OID|OID class]] dado.
     - `p = Sirope().load(OID.from_pair((full_name_for_obj(Person), 0)))` 
