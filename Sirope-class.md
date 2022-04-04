@@ -22,24 +22,24 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - `Sirope().delete(OID.from_pair((full_name_for_obj(Person), 0)))`
     - *Deletes an object given its [[OID|OID class]].*
 
-- **`num_objs_for(cls: type) -> int`**: Devuelve el número de objetos almacenado para una clase dada.
-    - `num = Sirope().num_objs_for(Person)`
+- **`num_objs(cls: type) -> int`**: Devuelve el número de objetos almacenado para una clase dada.
+    - `num = Sirope().num_objs(Person)`
     - *Returns the number of objects stored for a given class.*
 
-- **`load_all_for(cls: type) -> list[object]`**: Devuelve todos los objetos almacenados para una clase dada.
-    - `list_persons = Sirope().load_all_for(Person)`
+- **`load_all(cls: type) -> list[object]`**: Devuelve todos los objetos almacenados para una clase dada.
+    - `list_persons = Sirope().load_all(Person)`
     - *Returns a list with all the objects stored for a given class.*
 
-- **`load_multi_of(cls: type, oids: list[OID]) -> list[cls]`**: Devuelve todos los objetos almacenados que se corresponden con alguno de los [[OID|OID class]] pasados en la lista dada.
-    - `list_persons = Sirope().load_multi_of(Person, [OID.from_pair((full_name_for_obj(Person), 0), OID.from_pair((full_name_for_obj(Person), 1)])`
+- **`load_multi(cls: type, oids: list[OID]) -> list[cls]`**: Devuelve todos los objetos almacenados que se corresponden con alguno de los [[OID|OID class]] pasados en la lista dada.
+    - `list_persons = Sirope().load_multi(Person, [OID.from_pair((full_name_for_obj(Person), 0), OID.from_pair((full_name_for_obj(Person), 1)])`
     - *Returns a list with all the objects stored for a given class.*
 
-- **`load_all_keys_of(cls: type) -> list[OID]`**: Devuelve todos los [[OID|OID class]] de los objetos almacenados de la clase dada.
-    - `list_oid_persons = Sirope().load_all_keys_of(Person)`
+- **`load_all_keys(cls: type) -> list[OID]`**: Devuelve todos los [[OID|OID class]] de los objetos almacenados de la clase dada.
+    - `list_oid_persons = Sirope().load_all_keys(Person)`
     - *Returns a list with all the keys for the objects stored pertaining to a given class.*
 
-- **`filter_by(cls: type, pred: Callable) -> list[cls]`**: Devuelve todos los objetos almacenados de la clase dada, que cumplan la función `pred` dada. Este `pred` debe aceptar un objeto de la clase dada, y retornar True o False.
-    - `list_persons = Sirope().filter_by(Person, lambda p: p.name == "Baltasar")`
+- **`filter(cls: type, pred: Callable) -> list[cls]`**: Devuelve todos los objetos almacenados de la clase dada, que cumplan la función `pred` dada. Este `pred` debe aceptar un objeto de la clase dada, y retornar True o False.
+    - `list_persons = Sirope().filter(Person, lambda p: p.name == "Baltasar")`
     - *Returns a list with all the objects stored pertaining to a given class, that also are complaint with the `pred` function (i.e., the `pred` function accepts an object of the class and returns True or False).*
 
 - **`build_safe_for_oid(oid: OID) -> str`**: Devuelve la identificación segura para un objeto, dado su [[OID|OID class]].
