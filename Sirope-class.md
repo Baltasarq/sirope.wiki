@@ -38,9 +38,17 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - `list_oid_persons = Sirope().load_all_keys(Person)`
     - *Returns a list with all the keys for the objects stored pertaining to a given class.*
 
-- **`filter(cls: type, pred: Callable) -> list[cls]`**: Devuelve todos los objetos almacenados de la clase dada, que cumplan la función `pred` dada. Este `pred` debe aceptar un objeto de la clase dada, y retornar True o False.
-    - `list_persons = Sirope().filter(Person, lambda p: p.name == "Baltasar")`
-    - *Returns a list with all the objects stored pertaining to a given class, that also are complaint with the `pred` function (i.e., the `pred` function accepts an object of the class and returns True or False).*
+- **`enumerate(cls: type) -> Iter[cls]`**: Devuelve en un iterable todos los objetos almacenados de la clase dada.
+    - `list_persons = list(Sirope().enumerate(Person, lambda p: p.name == "Baltasar"))`
+    - *Returns an iterable with all the objects stored pertaining to a given class.*
+
+- **`filter(cls: type, pred: Callable) -> Iter[cls]`**: Devuelve en un iterable todos los objetos almacenados de la clase dada, que cumplan la función `pred` dada. Este `pred` debe aceptar un objeto de la clase dada, y retornar True o False.
+    - `list_persons = list(Sirope().filter(Person, lambda p: p.name == "Baltasar"))`
+    - *Returns an iterable with all the objects stored pertaining to a given class, that also are complaint with the `pred` function (i.e., the `pred` function accepts an object of the class and returns True or False).*
+
+- **`find_first(cls: type, pred: Callable) -> object`**: Devuelve el primer objeto que cumpla el predicado de entre todos los objetos almacenados de la clase dada. Este `pred` debe aceptar un objeto de la clase dada, y retornar True o False. Si no es encontrado, retorna None.
+    - `nice_person = Sirope().find_first(Person, lambda p: p.name == "Baltasar")`
+    - *Returns an the first object that is compliant with the predicate from among all the objects stored pertaining to a given class (i.e., the `pred` function accepts an object of the class and returns True or False). When not found, returns None.*
 
 - **`build_safe_for_oid(oid: OID) -> str`**: Devuelve la identificación segura para un objeto, dado su [[OID|OID class]].
     - `soid = Sirope.build_safe_for_oid(p.__oid__)`
