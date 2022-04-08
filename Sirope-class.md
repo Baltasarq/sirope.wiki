@@ -30,8 +30,8 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - `list_persons = Sirope().load_all(Person)`
     - *Returns a list with all the objects stored for a given class.*
 
-- **`load_multi(cls: type, oids: list[OID]) -> list[cls]`**: Devuelve todos los objetos almacenados que se corresponden con alguno de los [[OID|OID class]] pasados en la lista dada.
-    - `list_persons = Sirope().load_multi(Person, [OID.from_pair((full_name_for_obj(Person), 0), OID.from_pair((full_name_for_obj(Person), 1)])`
+- **`multi_load(cls: type, oids: list[OID]) -> list[cls]`**: Devuelve todos los objetos almacenados que se corresponden con alguno de los [[OID|OID class]] pasados en la lista dada.
+    - `list_persons = Sirope().multi_load(Person, [OID.from_pair((full_name_for_obj(Person), 0), OID.from_pair((full_name_for_obj(Person), 1)])`
     - *Returns a list with all the objects stored for a given class.*
 
 - **`load_all_keys(cls: type) -> list[OID]`**: Devuelve todos los [[OID|OID class]] de los objetos almacenados de la clase dada.
@@ -50,11 +50,11 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - `nice_person = Sirope().find_first(Person, lambda p: p.name == "Baltasar")`
     - *Returns an the first object that is compliant with the predicate from among all the objects stored pertaining to a given class (i.e., the `pred` function accepts an object of the class and returns True or False). When not found, returns None.*
 
-- **`build_safe_for_oid(oid: OID) -> str`**: Devuelve la identificación segura para un objeto, dado su [[OID|OID class]].
-    - `soid = Sirope.build_safe_for_oid(p.__oid__)`
+- **`safe_from(oid: OID) -> str`**: Devuelve la identificación segura para un objeto, dado su [[OID|OID class]].
+    - `soid = Sirope.safe_from(p.__oid__)`
     - *Returns the safe identification for an object, given its [[OID|OID class]].*
 
-- **`get_oid_from_safe(soid: str) -> OID`**: Devuelve el [[OID|OID class]] de un objeto, dada su identificación segura.
-    - `p = Sirope().load(Sirope.get_oid_from_safe(soid))`
+- **`oid_from(soid: str) -> OID`**: Devuelve el [[OID|OID class]] de un objeto, dada su identificación segura.
+    - `p = Sirope().load(Sirope.oid_from(soid))`
     - *Returns the [[OID|OID class]] given a string with a safe identification.*
 
