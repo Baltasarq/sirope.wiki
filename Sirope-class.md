@@ -30,11 +30,11 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - `list_persons = Sirope().load_all(Person)`
     - *Returns a list with all the objects stored for a given class.*
 
-- **`multi_load(cls: type, oids: list[OID]) -> Iterable[cls]`**: Devuelve un iterable para todos los objetos almacenados que se corresponden con alguno de los [[OID|OID class]] pasados en la lista dada.
+- **`multi_load(oids: list[OID]) -> Iterable[cls]`**: Devuelve un iterable para todos los objetos almacenados que se corresponden con alguno de los [[OID|OID class]] pasados en la lista dada.
     - `list_persons = Sirope().multi_load(Person, [OID.from_pair((full_name_for_obj(Person), 0), OID.from_pair((full_name_for_obj(Person), 1)])`
     - *Returns a list with all the objects stored for a given class.*
 
-- **`multi_delete(cls: type, oids: list[OID])`**: Elimina todos los objetos que se corresponden con los [[OID|OID class]]'s de la lista dada.
+- **`multi_delete(oids: list[OID])`**: Elimina todos los objetos que se corresponden con los [[OID|OID class]]'s de la lista dada.
     - `Sirope().multi_delete(Person, [OID.from_pair((full_name_for_obj(Person), 0), OID.from_pair((full_name_for_obj(Person), 1)])`
     - *Deletes all objects corresponding to the [[OID|OID class]]'s present in the given list.*
 
@@ -54,7 +54,7 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - `nice_person = Sirope().find_first(Person, lambda p: p.name == "Baltasar")`
     - *Returns the first object that is compliant with the predicate from among all the objects stored pertaining to a given class (i.e., the `pred` function accepts an object of the class and returns True or False). When not found, returns None.*
 
-- **`safe_from_OID(oid: OID) -> str`**: Devuelve la identificación segura para un objeto, dado su [[OID|OID class]].
+- **`safe_from_oid(oid: OID) -> str`**: Devuelve la identificación segura para un objeto, dado su [[OID|OID class]].
     - `soid = Sirope.safe_from(p.__oid__)`
     - *Returns the safe identification for an object, given its [[OID|OID class]].*
 
