@@ -30,6 +30,15 @@ Para crear un objeto **Sirope**, puede hacerse parámetros, con lo que toma toda
     - `list_persons = Sirope().load_all(Person)`
     - *Returns a list with all the objects stored for a given class.*
 
+
+- **`load_first(cls: type, num: int) -> Iterable[cls]`**: Devuelve un iterable para todos los objetos almacenados de una clase dada, respetando el orden de almacenamiento (primeros objetos).
+    - `list_persons = Sirope().load_first(Person, 5)`
+    - *Returns a list with all the objects stored for a given class, honoring the storing order (first objects).*
+
+- **`load_last(cls: type, num: int) -> Iterable[cls]`**: Devuelve un iterable para todos los objetos almacenados de una clase dada, respetando el orden de almacenamiento (últimos objetos).
+    - `list_persons = Sirope().load_last(Person, 5)`
+    - *Returns a list with all the objects stored for a given class, honoring the storing order (last objects).*
+
 - **`multi_load(oids: list[OID]) -> Iterable[cls]`**: Devuelve un iterable para todos los objetos almacenados que se corresponden con alguno de los [[OID|OID class]] pasados en la lista dada.
     - `list_persons = Sirope().multi_load(Person, [OID.from_pair((full_name_for_obj(Person), 0), OID.from_pair((full_name_for_obj(Person), 1)])`
     - *Returns a list with all the objects stored for a given class.*
